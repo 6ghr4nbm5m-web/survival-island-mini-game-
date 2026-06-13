@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survival Island: 72 Hours</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe6f1, #f2e7ff, #fff7d6);
+      color: #2f2235;
+      min-height: 100vh;
+      padding: 18px;
+    }
+    .game {
+      max-width: 660px;
+      margin: 0 auto;
+      background: rgba(255,255,255,.96);
+      border-radius: 24px;
+      box-shadow: 0 18px 55px rgba(120, 67, 130, .22);
+      overflow: hidden;
+    }
+    header {
+      padding: 24px;
+      background: linear-gradient(135deg, #c75ba8, #8b5bd6);
+      color: white;
+    }
+    h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: .2px; }
+    header p { margin: 0; line-height: 1.4; opacity: .95; }
+    .scene {
+      display: none;
+      padding: 24px;
+      min-height: 560px;
+    }
+    #start { display: block; }
+    .scene:target { display: block; }
+    body:has(.scene:target) #start { display: none; }
+    h2 { margin-top: 0; font-size: 25px; }
+    .image {
+      height: 165px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 68px;
+      background: linear-gradient(135deg, #ffd6e9, #eadcff, #fff2bd);
+      border: 2px solid rgba(139, 91, 214, .18);
+    }
+    .text {
+      font-size: 17px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    .pill {
+      background: #fff0f7;
+      border: 1px solid #f2c7df;
+      border-radius: 999px;
+      padding: 8px 11px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .inventory {
+      background: #fff7fb;
+      border-left: 5px solid #d85faf;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin: 14px 0;
+      line-height: 1.35;
+      font-size: 15px;
+    }
+    .choices {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    a.choice, a.restart {
+      display: block;
+      text-decoration: none;
+      background: linear-gradient(135deg, #c75ba8, #8b5bd6);
+      color: white;
+      padding: 15px 16px;
+      border-radius: 16px;
+      font-weight: bold;
+      line-height: 1.25;
+    }
+    a.choice:active, a.restart:active { transform: scale(.99); }
+    .ending {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 16px 0;
+    }
+    footer {
+      padding: 16px 24px 24px;
+      color: #7b6484;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="game">
+    <header>
+      <h1>Survival Island: 72 Hours</h1>
+      <p>You wake up on an unfamiliar island after a violent storm. Your goal is to survive three days by finding water, conserving energy, and creating a signal strong enough to be seen from the air or sea.</p>
+    </header>
+
+    <section id="start" class="scene">
+      <div class="image">🌺🏝️</div>
+      <h2>Day 1: The Shore</h2>
+      <p class="text">You wake up on a beach with no clear memory of how you got there. Your bag is missing, your phone battery is almost dead, and the tide is starting to rise. The sun is high enough that heat will become a problem soon.</p>
+      <div class="stats">
+        <div class="pill">Water: Low</div>
+        <div class="pill">Energy: Medium</div>
+        <div class="pill">Signal: None</div>
+      </div>
+      <div class="inventory"><b>Objective:</b> survive long enough to be rescued. You need water, shelter, food, and a visible signal.</div>
+      <div class="choices">
+        <a class="choice" href="#water-first">Search inland for fresh water</a>
+        <a class="choice" href="#shelter-first">Use driftwood and leaves to build shelter</a>
+        <a class="choice" href="#signal-first">Climb the rocks to look for boats or smoke</a>
+      </div>
+    </section>
+
+    <section id="water-first" class="scene">
+      <div class="image">💧🌿</div>
+      <h2>The Stream</h2>
+      <p class="text">You follow the sound of insects and birds until you find a narrow stream running through the trees. The water is moving, but that does not mean it is safe to drink. Nearby, you notice vines, broad leaves, and a patch of dry grass.</p>
+      <div class="stats">
+        <div class="pill">Water: Found</div>
+        <div class="pill">Energy: Medium</div>
+        <div class="pill">Risk: Low</div>
+      </div>
+      <div class="inventory"><b>Nearby materials:</b> vines, leaves, dry grass, small stones.</div>
+      <div class="choices">
+        <a class="choice" href="#boil-water">Collect water and build a fire to boil it</a>
+        <a class="choice" href="#drink-raw">Drink from the stream immediately</a>
+        <a class="choice" href="#leaf-shelter">Build shelter near the water source</a>
+      </div>
+    </section>
+
+    <section id="shelter-first" class="scene">
+      <div class="image">🛖🌸</div>
+      <h2>A Temporary Shelter</h2>
+      <p class="text">You use palm leaves and driftwood to make a small lean-to above the high tide line. The structure is not strong, but it will block some wind. By the time you finish, your throat is dry and the daylight is fading.</p>
+      <div class="stats">
+        <div class="pill">Water: Critical</div>
+        <div class="pill">Energy: Low</div>
+        <div class="pill">Shelter: Basic</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#night-rain">Stay close to shelter and collect rainwater if it falls</a>
+        <a class="choice" href="#search-dark">Search for water before it gets fully dark</a>
+        <a class="choice" href="#morning-stream">Rest now and search at sunrise</a>
+      </div>
+    </section>
+
+    <section id="signal-first" class="scene">
+      <div class="image">🪨🌤️</div>
+      <h2>The Overlook</h2>
+      <p class="text">The rocks are sharp and difficult to climb, but the view helps. Far beyond the trees, you see a faint line of smoke. It could be a campsite, a fire, or something left behind by another person.</p>
+      <div class="stats">
+        <div class="pill">Water: Low</div>
+        <div class="pill">Energy: Low</div>
+        <div class="pill">Clue: Distant smoke</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#follow-smoke">Travel toward the smoke</a>
+        <a class="choice" href="#make-sos">Return to the beach and build an SOS signal</a>
+        <a class="choice" href="#rest-cave">Rest in a shaded cave near the rocks</a>
+      </div>
+    </section>
+
+    <section id="boil-water" class="scene">
+      <div class="image">🔥✨</div>
+      <h2>Clean Water</h2>
+      <p class="text">You find a rusted metal container near the shore and use it to boil the stream water. It takes time, but the fire gives you warmth, safer water, and a tool for signaling later.</p>
+      <div class="stats">
+        <div class="pill">Water: High</div>
+        <div class="pill">Energy: Medium</div>
+        <div class="pill">Fire: Active</div>
+      </div>
+      <div class="inventory"><b>Inventory:</b> boiled water, fire, metal container.</div>
+      <div class="choices">
+        <a class="choice" href="#smoke-signal">Use the fire to create a smoke signal</a>
+        <a class="choice" href="#fish-trap">Build a fish trap before night</a>
+        <a class="choice" href="#sleep-fire">Rest near the fire and save energy</a>
+      </div>
+    </section>
+
+    <section id="drink-raw" class="scene">
+      <div class="image">🤒</div>
+      <h2>A Risky Choice</h2>
+      <p class="text">The water helps at first, but a few hours later your stomach cramps. You can still move, but every decision now costs more energy.</p>
+      <div class="stats">
+        <div class="pill">Water: Medium</div>
+        <div class="pill">Energy: Critical</div>
+        <div class="pill">Health: Unstable</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#sleep-fire">Rest and recover</a>
+        <a class="choice" href="#make-sos">Use your remaining energy to build an SOS</a>
+      </div>
+    </section>
+
+    <section id="leaf-shelter" class="scene">
+      <div class="image">🌿🌺</div>
+      <h2>Shelter Near the Stream</h2>
+      <p class="text">You build close to the water source, which saves energy, but the ground is damp and insects gather quickly. It will work for one night, not much longer.</p>
+      <div class="stats">
+        <div class="pill">Water: Medium</div>
+        <div class="pill">Energy: Medium</div>
+        <div class="pill">Shelter: Damp</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#smoke-signal">Move closer to the beach and focus on signaling</a>
+        <a class="choice" href="#fish-trap">Stay near the water and search for food</a>
+      </div>
+    </section>
+
+    <section id="night-rain" class="scene">
+      <div class="image">🌧️🪷</div>
+      <h2>Rainfall</h2>
+      <p class="text">Rain hits the shelter after midnight. You catch water in leaves and shells, but the wind tears part of the roof loose. You survive the night, but the shelter will need repairs.</p>
+      <div class="stats">
+        <div class="pill">Water: Medium</div>
+        <div class="pill">Energy: Low</div>
+        <div class="pill">Shelter: Damaged</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#make-sos">Use the wet sand to build a large SOS</a>
+        <a class="choice" href="#follow-smoke">Search for the distant smoke</a>
+      </div>
+    </section>
+
+    <section id="search-dark" class="scene">
+      <div class="image">🌑</div>
+      <h2>Lost in the Dark</h2>
+      <p class="text">The trees look identical at night. You trip over exposed roots and lose track of the beach for nearly an hour. By the time you return, you are exhausted and still thirsty.</p>
+      <div class="stats">
+        <div class="pill">Water: Critical</div>
+        <div class="pill">Energy: Critical</div>
+        <div class="pill">Morale: Low</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#bad-ending">Keep wandering</a>
+        <a class="choice" href="#morning-stream">Stop moving and wait for sunrise</a>
+      </div>
+    </section>
+
+    <section id="morning-stream" class="scene">
+      <div class="image">🌅🌸</div>
+      <h2>Day 2: A Better View</h2>
+      <p class="text">In daylight, the island is easier to read. You find animal tracks leading toward the same stream you missed the night before. You are tired, but you still have time to recover.</p>
+      <div class="stats">
+        <div class="pill">Water: Found</div>
+        <div class="pill">Energy: Low</div>
+        <div class="pill">Time: Day 2</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#boil-water">Boil water and rebuild your plan</a>
+        <a class="choice" href="#make-sos">Go straight to creating a rescue signal</a>
+      </div>
+    </section>
+
+    <section id="follow-smoke" class="scene">
+      <div class="image">🧭🌺</div>
+      <h2>The Abandoned Camp</h2>
+      <p class="text">After a long hike, you find an old campsite hidden behind the trees. There is a torn tarp, a broken radio, and an empty canteen. Whoever made the fire is gone.</p>
+      <div class="stats">
+        <div class="pill">Water: Low</div>
+        <div class="pill">Energy: Low</div>
+        <div class="pill">Discovery: Old camp</div>
+      </div>
+      <div class="inventory"><b>Possible tools:</b> torn tarp, broken radio, empty canteen.</div>
+      <div class="choices">
+        <a class="choice" href="#radio-fix">Try to repair the radio</a>
+        <a class="choice" href="#tarp-signal">Use the tarp as a visible beach signal</a>
+      </div>
+    </section>
+
+    <section id="make-sos" class="scene">
+      <div class="image">🆘✨</div>
+      <h2>The SOS Signal</h2>
+      <p class="text">You drag rocks into huge letters across the beach. It takes nearly all your strength, but the message would be clear from above. The signal still needs movement or smoke to stand out.</p>
+      <div class="stats">
+        <div class="pill">Water: Low</div>
+        <div class="pill">Energy: Low</div>
+        <div class="pill">Signal: Medium</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#smoke-signal">Add smoke to make the signal stronger</a>
+        <a class="choice" href="#wait-beach">Stay near the SOS and conserve energy</a>
+      </div>
+    </section>
+
+    <section id="rest-cave" class="scene">
+      <div class="image">🕳️</div>
+      <h2>The Cave</h2>
+      <p class="text">The cave is shallow but shaded. Inside, you find dry sticks and a small pool of rainwater. It gives you enough protection to recover for a few hours.</p>
+      <div class="stats">
+        <div class="pill">Water: Medium</div>
+        <div class="pill">Energy: Medium</div>
+        <div class="pill">Item: Dry sticks</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#smoke-signal">Use the dry sticks to start a smoke signal</a>
+        <a class="choice" href="#sleep-fire">Rest until morning</a>
+      </div>
+    </section>
+
+    <section id="smoke-signal" class="scene">
+      <div class="image">💨🌸</div>
+      <h2>Visible Smoke</h2>
+      <p class="text">You add green leaves to the fire. Thick white smoke rises above the tree line and drifts toward the open water. Late in the afternoon, you hear a helicopter in the distance.</p>
+      <div class="stats">
+        <div class="pill">Water: Okay</div>
+        <div class="pill">Energy: Low</div>
+        <div class="pill">Signal: High</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#best-ending">Stay in the open and wave until you are seen</a>
+        <a class="choice" href="#risky-ending">Run back into the trees to gather supplies first</a>
+      </div>
+    </section>
+
+    <section id="fish-trap" class="scene">
+      <div class="image">🐟</div>
+      <h2>Food Source</h2>
+      <p class="text">You build a small trap from vines and stones. By morning, you catch enough fish to restore some strength. Food gives you one more chance to focus on rescue.</p>
+      <div class="stats">
+        <div class="pill">Water: Medium</div>
+        <div class="pill">Energy: Medium</div>
+        <div class="pill">Food: Yes</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#smoke-signal">Use your energy to create a smoke signal</a>
+        <a class="choice" href="#wait-beach">Wait by the beach and conserve energy</a>
+      </div>
+    </section>
+
+    <section id="sleep-fire" class="scene">
+      <div class="image">😴</div>
+      <h2>Rest</h2>
+      <p class="text">You sleep close enough to the fire to stay warm. By morning, your body feels stronger, but another day has passed. You need to focus on rescue before your supplies run out.</p>
+      <div class="stats">
+        <div class="pill">Water: Medium</div>
+        <div class="pill">Energy: Medium</div>
+        <div class="pill">Time: Day 3</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#smoke-signal">Build a smoke signal</a>
+        <a class="choice" href="#make-sos">Create a large SOS on the sand</a>
+      </div>
+    </section>
+
+    <section id="radio-fix" class="scene">
+      <div class="image">📻</div>
+      <h2>The Radio</h2>
+      <p class="text">You remove sand from the battery compartment and reconnect a loose wire. The radio crackles for a few seconds. It is barely enough time to send a weak distress call with your location.</p>
+      <div class="stats">
+        <div class="pill">Water: Low</div>
+        <div class="pill">Energy: Low</div>
+        <div class="pill">Signal: Strong</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#best-ending">Return to the beach and stay visible</a>
+        <a class="choice" href="#risky-ending">Leave the beach to search for more supplies</a>
+      </div>
+    </section>
+
+    <section id="tarp-signal" class="scene">
+      <div class="image">🟧</div>
+      <h2>The Tarp Signal</h2>
+      <p class="text">You stretch the torn tarp across the sand and secure it with rocks. Its bright color stands out sharply against the beach. A boat slows near the reef.</p>
+      <div class="stats">
+        <div class="pill">Water: Low</div>
+        <div class="pill">Energy: Low</div>
+        <div class="pill">Signal: High</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#best-ending">Move into the open and wave</a>
+        <a class="choice" href="#wait-beach">Wait quietly beside the signal</a>
+      </div>
+    </section>
+
+    <section id="wait-beach" class="scene">
+      <div class="image">⏳</div>
+      <h2>The Waiting Game</h2>
+      <p class="text">Waiting saves energy, but it also risks being missed. A boat appears far from shore near sunset. You have one final chance to make yourself visible.</p>
+      <div class="stats">
+        <div class="pill">Water: Low</div>
+        <div class="pill">Energy: Medium</div>
+        <div class="pill">Signal: Medium</div>
+      </div>
+      <div class="choices">
+        <a class="choice" href="#best-ending">Use smoke, movement, and the SOS together</a>
+        <a class="choice" href="#bad-ending">Stay still and hope they notice</a>
+      </div>
+    </section>
+
+    <section id="best-ending" class="scene">
+      <div class="image">🚁✨</div>
+      <h2>Rescued</h2>
+      <p class="text">You stay visible and keep the signal active. The helicopter circles back, lowers a rescue basket, and pulls you from the beach before sunset.</p>
+      <p class="ending">Ending: Best Survivor</p>
+      <div class="inventory"><b>Result:</b> You survived by prioritizing water, conserving energy, and making a clear rescue signal.</div>
+      <div class="choices">
+        <a class="restart" href="#start">Play again</a>
+      </div>
+    </section>
+
+    <section id="risky-ending" class="scene">
+      <div class="image">🌴</div>
+      <h2>Nearly Missed</h2>
+      <p class="text">You leave the open beach at the worst time. The rescue team almost passes by, but your smoke signal is still visible above the trees. You are found, but only barely.</p>
+      <p class="ending">Ending: Lucky Survivor</p>
+      <div class="inventory"><b>Result:</b> You survived, but leaving the signal area made rescue harder.</div>
+      <div class="choices">
+        <a class="restart" href="#start">Play again</a>
+      </div>
+    </section>
+
+    <section id="bad-ending" class="scene">
+      <div class="image">🥥</div>
+      <h2>Still Stranded</h2>
+      <p class="text">No one sees you before nightfall. You survive the day, but rescue does not come. Tomorrow, you will need a stronger plan and a better signal.</p>
+      <p class="ending">Ending: Try Again</p>
+      <div class="inventory"><b>Result:</b> You survived temporarily, but your rescue strategy was not strong enough.</div>
+      <div class="choices">
+        <a class="restart" href="#start">Play again</a>
+      </div>
+    </section>
+
+    <footer>
+      Single-file HTML/CSS choice game. Designed to work on mobile without keyboard controls.
+    </footer>
+  </main>
+</body>
+</html>
